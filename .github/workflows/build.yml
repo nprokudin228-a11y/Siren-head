@@ -1,6 +1,8 @@
 name: Build Siren Head 1.3.0
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +18,7 @@ jobs:
       - name: Check source archive
         run: |
           if [ ! -f sirenhead_forge_1_20_1_v25.zip ]; then
-            echo "::error::Upload sirenhead_forge_1_20_1_v25.zip to the repository root first."
+            echo "::error::Missing sirenhead_forge_1_20_1_v25.zip in repository root."
             exit 1
           fi
 
